@@ -1,0 +1,27 @@
+# Test data for API tests — read from YAML, not hardcoded in features
+users:
+  valid:
+    name: John Doe
+    job: QA Engineer
+    email: john.doe@example.com
+
+  update:
+    name: Jane Smith
+    job: Sr. QA Engineer
+
+  invalid:
+    - name: ""
+      job: Engineer
+      expected-status: 201
+    - name: John
+      job: ""
+      expected-status: 201
+
+credentials:
+  valid:
+    username: admin
+    password: admin123
+  invalid:
+    username: invalid_user
+    password: wrong_pass
+

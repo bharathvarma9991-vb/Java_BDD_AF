@@ -1,0 +1,33 @@
+app:
+  name: Automation Framework
+
+environment: qa
+
+browser:
+  name: chrome
+  headless: false
+
+timeouts:
+  implicit: 10
+  explicit: 15
+  page-load: 30
+
+api:
+  base-url: https://reqres.in
+  timeout: 30000
+
+ui:
+  base-url: https://example.com/login
+
+auth:
+  type: NONE
+  token-url: https://auth.example.com/oauth/token
+  client-id: your-client-id
+  client-secret: your-client-secret
+  scope: "read write"
+  username: ""
+  password: ""
+  bearer-token: ""
+  api-key: ""
+  api-key-header: X-API-Key
+

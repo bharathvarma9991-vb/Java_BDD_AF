@@ -1,0 +1,13 @@
+# QA environment overrides (only values that DIFFER from config.yaml)
+ui:
+  base-url: https://qa.example.com/login
+
+api:
+  base-url: https://qa-api.example.com
+
+auth:
+  type: OAUTH2_CLIENT_CREDENTIALS
+  token-url: https://qa-auth.example.com/oauth/token
+  client-id: qa-client-id
+  client-secret: qa-client-secret
+

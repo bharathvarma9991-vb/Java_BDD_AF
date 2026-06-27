@@ -1,0 +1,9 @@
+{
+  "name": "Automation Framework",
+  "type": "jenkins",
+  "buildName": "${BUILD_NUMBER}",
+  "buildUrl": "${BUILD_URL}",
+  "reportName": "Allure Test Report",
+  "reportUrl": "${BUILD_URL}allure"
+}
+

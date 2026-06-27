@@ -1,0 +1,13 @@
+# Staging environment overrides (only values that DIFFER from config.yaml)
+ui:
+  base-url: https://staging.example.com/login
+
+api:
+  base-url: https://staging-api.example.com
+
+auth:
+  type: OAUTH2_CLIENT_CREDENTIALS
+  token-url: https://staging-auth.example.com/oauth/token
+  client-id: staging-client-id
+  client-secret: staging-client-secret
+

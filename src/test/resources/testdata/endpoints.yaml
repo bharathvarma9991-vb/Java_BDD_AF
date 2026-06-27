@@ -1,0 +1,8 @@
+# Endpoint definitions — single source of truth
+endpoints:
+  users: /api/users
+  user-by-id: /api/users/{id}
+  health: /api/health
+  version: /api/version
+  protected: /api/protected/resource
+

@@ -1,0 +1,39 @@
+[
+  {
+    "name": "Product Defects",
+    "description": "Tests broken due to known product defects",
+    "matchedStatuses": ["failed"],
+    "messageRegex": ".*AssertionError.*"
+  },
+  {
+    "name": "Test Infrastructure",
+    "description": "Tests failed due to infrastructure issues (timeouts, connectivity)",
+    "matchedStatuses": ["broken"],
+    "messageRegex": ".*(?:TimeoutException|ConnectException|SocketException|NoSuchElementException).*"
+  },
+  {
+    "name": "Authentication Failures",
+    "description": "Tests failed due to authentication/authorization issues",
+    "matchedStatuses": ["failed", "broken"],
+    "messageRegex": ".*(?:401|403|Unauthorized|Forbidden|token).*"
+  },
+  {
+    "name": "Schema Validation Failures",
+    "description": "Tests failed due to API response schema mismatch",
+    "matchedStatuses": ["failed"],
+    "messageRegex": ".*(?:schema|JsonSchemaValidator|doesn't match).*"
+  },
+  {
+    "name": "Performance Threshold Exceeded",
+    "description": "Tests failed because response time exceeded threshold",
+    "matchedStatuses": ["failed"],
+    "messageRegex": ".*(?:exceeded threshold|response time|ResponseTimeLessThan).*"
+  },
+  {
+    "name": "Flaky Tests",
+    "description": "Tests that pass on retry - unstable tests needing attention",
+    "matchedStatuses": ["passed"],
+    "flaky": true
+  }
+]
+
