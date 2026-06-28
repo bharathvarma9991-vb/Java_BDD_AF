@@ -24,7 +24,7 @@ import java.util.Map;
 public class ApiSteps {
 
     private final ScenarioContext context;
-    private ApiClient client;
+    private ApiClient client = ApiClient.builder().build();
     private Response response;
     private ResponseSpec spec;
     private Object payload;
@@ -35,10 +35,6 @@ public class ApiSteps {
 
     // ─── GIVEN ───
 
-    @Given("the API client is initialized")
-    public void initClient() {
-        client = ApiClient.createDefault();
-    }
 
     @Given("I have a user payload with name {string} and job {string}")
     public void createPayload(String name, String job) {

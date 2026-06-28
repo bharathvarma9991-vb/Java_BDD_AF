@@ -105,8 +105,8 @@ public final class Configuration {
             for (int i = 0; i < node.size(); i++) {
                 flattenNode(prefix + "[" + i + "]", node.get(i));
             }
-        } else {
-            // Leaf value — store as string
+        } else if (!node.isNull()) {
+            // Leaf value — store as string (skip nulls to preserve base config)
             config.put(prefix, node.asText());
         }
     }

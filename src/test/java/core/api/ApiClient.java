@@ -12,6 +12,7 @@ import io.restassured.config.ObjectMapperConfig;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.http.ContentType;
 import io.restassured.http.Method;
+import io.restassured.mapper.ObjectMapperType;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
 import org.slf4j.Logger;
@@ -39,7 +40,7 @@ public class ApiClient {
                 .setAccept(builder.contentType)
                 .setConfig(RestAssuredConfig.config()
                         .objectMapperConfig(ObjectMapperConfig.objectMapperConfig()
-                                .defaultObjectMapperType(ObjectMapperConfig.ObjectMapperType.JACKSON_2)))
+                                .defaultObjectMapperType(ObjectMapperType.JACKSON_2)))
                 .addFilter(new AllureRestAssured())
                 .build();
     }
@@ -123,9 +124,6 @@ public class ApiClient {
         return new Builder();
     }
 
-    public static ApiClient createDefault() {
-        return builder().build();
-    }
 
     public static class Builder {
         private String baseUri;

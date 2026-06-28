@@ -4,8 +4,6 @@ Feature: API Health Check
   I want to verify API service health
   So that deployments can be validated automatically
 
-  Background:
-    Given the API client is initialized
 
   @sanity @TC-010
   Scenario: Health check endpoint returns 200

@@ -2,60 +2,44 @@ package core.driver;
 
 import config.Configuration;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.edge.EdgeOptions;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.firefox.FirefoxOptions;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.time.Duration;
-import java.util.HashMap;
-import java.util.Map;
 
 /**
- * Single Responsibility: Manage WebDriver lifecycle (create, store, quit).
- * Open/Closed: New browsers registered via register() without modifying this class.
- * Dependency Inversion: Depends on BrowserFactory interface, not concrete implementations.
- * DRY: Single place for timeout configuration, ThreadLocal management.
+ * Simplified WebDriver lifecycle manager.
+ * Single createDriver() method handles all browsers.
  */
 public final class DriverManager {
 
     private static final Logger log = LoggerFactory.getLogger(DriverManager.class);
     private static final ThreadLocal<WebDriver> DRIVER_HOLDER = new ThreadLocal<>();
-    private static final Map<String, BrowserFactory> REGISTRY = new HashMap<>();
 
-    static {
-        register(new ChromeBrowserFactory());
-        register(new FirefoxBrowserFactory());
-        register(new EdgeBrowserFactory());
-    }
-
-    private DriverManager() {
-    }
-
-    public static void register(BrowserFactory factory) {
-        REGISTRY.put(factory.browserName().toLowerCase(), factory);
-    }
+    private DriverManager() {}
 
     public static WebDriver createDriver() {
         Configuration config = Configuration.getInstance();
-        String browser = config.get("browser.name", "chrome").toLowerCase();
+        String browser = config.get("browser.name", "chrome");
         boolean headless = config.getBoolean("browser.headless", false);
 
-        BrowserFactory factory = REGISTRY.get(browser);
-        if (factory == null) {
-            throw new IllegalArgumentException("No browser factory registered for: " + browser
-                    + ". Available: " + REGISTRY.keySet());
-        }
+        WebDriver driver = initBrowser(browser, headless);
 
-        WebDriver driver = factory.createDriver(headless);
-        configureTimeouts(driver, config);
+        driver.manage().timeouts().implicitlyWait(
+                Duration.ofSeconds(config.getLong("timeouts.implicit", 10)));
+        driver.manage().timeouts().pageLoadTimeout(
+                Duration.ofSeconds(config.getLong("timeouts.page-load", 30)));
         driver.manage().window().maximize();
-        DRIVER_HOLDER.set(driver);
 
+        DRIVER_HOLDER.set(driver);
         log.info("Driver created: {} (headless={})", browser, headless);
         return driver;
-    }
-
-    public static WebDriver getDriver() {
-        return DRIVER_HOLDER.get();
     }
 
     public static void quitDriver() {
@@ -63,14 +47,29 @@ public final class DriverManager {
         if (driver != null) {
             driver.quit();
             DRIVER_HOLDER.remove();
-            log.info("Driver quit and removed from thread");
+            log.info("Driver quit");
         }
     }
 
-    private static void configureTimeouts(WebDriver driver, Configuration config) {
-        driver.manage().timeouts().implicitlyWait(
-                Duration.ofSeconds(config.getLong("timeouts.implicit", 10)));
-        driver.manage().timeouts().pageLoadTimeout(
-                Duration.ofSeconds(config.getLong("timeouts.page-load", 30)));
+    private static WebDriver initBrowser(String browser, boolean headless) {
+        return switch (browser.toLowerCase()) {
+            case "firefox" -> {
+                FirefoxOptions opts = new FirefoxOptions();
+                if (headless) opts.addArguments("--headless");
+                yield new FirefoxDriver(opts);
+            }
+            case "edge" -> {
+                EdgeOptions opts = new EdgeOptions();
+                if (headless) opts.addArguments("--headless=new");
+                opts.addArguments("--disable-gpu", "--no-sandbox", "--window-size=1920,1080");
+                yield new EdgeDriver(opts);
+            }
+            default -> {
+                ChromeOptions opts = new ChromeOptions();
+                if (headless) opts.addArguments("--headless=new");
+                opts.addArguments("--disable-gpu", "--no-sandbox", "--window-size=1920,1080");
+                yield new ChromeDriver(opts);
+            }
+        };
     }
 }

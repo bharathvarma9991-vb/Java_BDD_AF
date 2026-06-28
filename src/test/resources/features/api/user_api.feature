@@ -4,8 +4,6 @@ Feature: User API - CRUD Operations
   I want to manage users via REST API
   So that I can perform user management operations
 
-  Background:
-    Given the API client is initialized
 
   @smoke @TC-001
   Scenario: Create a new user successfully
